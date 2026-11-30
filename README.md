@@ -1,42 +1,70 @@
-# SkillWallet — IAM Dashboard Prototype
+# SkillWallet — Identity & Access Management (IAM)
 
-**Status: Prototype / simulation.** This repository contains a Streamlit dashboard that presents Identity and Access Management (IAM) concepts for a planned Keycloak deployment. It does **not** connect to Keycloak or implement real authentication, SSO, JWT signing/validation, OIDC, or OTP.
+SkillWallet is an identity-management project focused on centralized identity, user/group administration, authentication concepts, and access-management workflows for a Zero Trust architecture.
 
-## Features
-- Overview dashboard and milestone status
-- Static demo users and groups
-- Mock OIDC client registry
-- Illustrative token claims viewer (not a signed JWT)
-- MFA status visualization
-- Security threats and mitigations
+## Project Overview
 
-## Run locally
-1. Install Python 3.10+.
-2. Open a terminal in this repository.
-3. Create and activate a virtual environment (optional but recommended):
-   - Windows PowerShell: `python -m venv .venv`; `.venv\\Scripts\\Activate.ps1`
-   - macOS/Linux: `python -m venv .venv`; `source .venv/bin/activate`
-4. Install: `pip install -r requirements.txt`
-5. Run: `streamlit run app.py`
+SkillWallet explores how a centralized Identity Provider (IdP) can support application authentication and group-based access decisions. Keycloak is the selected IAM platform, with OpenID Connect (OIDC) and OAuth 2.0 as the intended standards-based integration protocols.
 
-The app opens in a browser, usually at `http://localhost:8501`.
+## Key Areas
 
-## Project structure
-- `app.py` — Streamlit UI and static demo data
-- `docs/` — project report, architecture, threat model, milestone status
-- `requirements.txt` — Python dependencies
+- **Identity Dashboard:** Overview of IAM entities and project milestones.
+- **User Management:** Demonstration user records, status, group memberships, and MFA status.
+- **Group Management:** Group organization and membership overview.
+- **OIDC Client Registry:** Illustrative client identifiers, protocol, client type, and redirect URI configuration.
+- **Token Claims:** Example identity and group claims, with claim explanations.
+- **MFA Overview:** OTP/MFA concepts and enrollment-status view.
+- **Security Analysis:** Threat model, trust boundaries, and recommended mitigations.
 
-## Intended architecture
-User → downstream application → Keycloak (planned IdP) → OIDC tokens containing identity/group claims → downstream authorization.
+## Architecture
 
-## Milestone status
-- Requirement analysis: documented
-- Keycloak deployment: not completed (environment/setup blocker)
-- Users/groups: represented with static sample data
-- OIDC client/group claim: represented conceptually; no live registration
-- MFA: status mock only; no OTP
-- Testing: UI smoke-test only; no identity integration tests
-- Security analysis: documentation and dashboard summary included
+The intended identity flow is:
 
-## Honest submission note
-The UI is a prototype that demonstrates the intended identity architecture and management views. It should not be presented as a deployed or production-secure IdP. The live Keycloak implementation remains future work.
+`User → Application → Identity Provider (Keycloak) → OIDC tokens/claims → Application token validation and access policy`
+
+Keycloak is intended to centrally manage users, credentials, realms, groups, authentication policies, and SSO. Group claims can provide authorization signals to integrated applications, which must validate tokens and apply their own access policies.
+
+## Technology Stack
+
+- Python
+- Streamlit
+- Pandas
+- Keycloak (selected Identity Provider for the intended deployment)
+- OpenID Connect (OIDC)
+- OAuth 2.0
+- JWT claims
+
+## Run the Dashboard
+
+1. Install Python 3.10 or newer.
+2. Download or clone this repository.
+3. In a terminal, change into the project directory.
+4. Install dependencies:
+
+   `python -m pip install -r requirements.txt`
+
+5. Launch:
+
+   `streamlit run app.py`
+
+The dashboard opens at `http://localhost:8501` by default.
+
+## Repository Structure
+
+```text
+SkillWallet-IAM/
+├── app.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+└── docs/
+    └── PROJECT_REPORT.md
+```
+
+## Security Considerations
+
+The project documentation discusses credential theft, token theft, redirect URI misconfiguration, excessive privileges, administrator compromise, identity-provider availability, and client-secret exposure. Recommended controls include MFA, least privilege, exact redirect URI allowlists, secure secret storage, token validation, TLS, audit logging, backups, and monitoring.
+
+## Implementation Status
+
+The repository currently contains a runnable dashboard with demonstration records and illustrative token claims. The local Keycloak server deployment and live authentication/OIDC/MFA integration were not completed in the available environment. The dashboard is intended to present the IAM architecture and workflows; the live Keycloak configuration remains a required next step for operational verification.
